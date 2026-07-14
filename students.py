@@ -22,13 +22,30 @@ def average_score(data: list[dict]) -> float:
     return total / len(data)
 
 
+def median_score(data: list[dict]) -> float:
+    # Perfective maintenance: added statistic beyond the average.
+    if len(data) == 0:
+        return 0
+    scores = sorted(d["score"] for d in data)
+    mid = len(scores) // 2
+    if len(scores) % 2 == 0:
+        return (scores[mid - 1] + scores[mid]) / 2
+    return scores[mid]
+
+
 def add_student(name: str, score: int) -> None:
-    # Adaptive maintenance: replaced manual validation with a Pydantic
-    # model (Student) for stronger, standardized data validation, and
-    # updated type hints for Python 3.12 compatibility.
     validated = Student(name=name, score=score)
     students.append({"name": validated.name, "score": validated.score})
 
 
-print("Current Students:", students)
-print("Average Score:", average_score(students))
+def print_report(data: list[dict]) -> None:
+    # Perfective maintenance: replaced raw print() calls with a
+    # formatted, aligned report.
+    print("Current Students:")
+    for d in data:
+        print(f"  {d['name']:<10} {d['score']:>5}")
+    print(f"\nAverage Score : {average_score(data):.2f}")
+    print(f"Median Score  : {median_score(data):.2f}")
+
+
+print_report(students)
