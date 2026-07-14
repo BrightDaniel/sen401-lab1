@@ -1,0 +1,6 @@
+# SEN 401 Lab 1 - Dependencies
+# This project currently uses only the Python standard library.
+# Listed here for structure/compliance with assessment requirements,
+# and to leave room for future dependencies (e.g. pydantic in Lab 2).
+
+pydantic>=2.0
