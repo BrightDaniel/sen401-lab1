@@ -1,28 +1,28 @@
-"""
-students.py
-------------
-Data module for the SEN 401 SCM demo application.
-
-Holds the in-memory list of student records used by app.py.
-Each student record is a dictionary with two attributes:
-    - name  (str): the student's full name
-    - score (int | float): the student's assessment score
-"""
-
 students = [
     {"name": "James", "score": 45},
     {"name": "Deborah", "score": 82},
-    {"name": "Chinedu", "score": 67},
-    {"name": "Amaka", "score": 91},
 ]
 
 
-def add_student(name: str, score: float) -> None:
-    """
-    Add a new student record to the students list.
+def average_score(data):
+    if len(data) == 0:
+        return 0  # Preventive maintenance: avoid division by zero
+    total = 0
+    for d in data:
+        total += d["score"]
+    return total / len(data)
 
-    Args:
-        name (str): The student's name.
-        score (float): The student's score.
-    """
+
+def add_student(name, score):
+    # Corrective maintenance: validate input before adding.
+    # Previously this function accepted any value, allowing empty
+    # names or invalid (negative/non-numeric) scores to be added.
+    if not name or not isinstance(name, str):
+        raise ValueError("Student name must be a non-empty string.")
+    if not isinstance(score, (int, float)) or score < 0:
+        raise ValueError("Student score must be a non-negative number.")
     students.append({"name": name, "score": score})
+
+
+print("Current Students:", students)
+print("Average Score:", average_score(students))
